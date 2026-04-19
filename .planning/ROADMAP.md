@@ -21,8 +21,15 @@
   2. 用户可以使用邮箱和密码登录系统
   3. 用户登录状态在浏览器刷新后保持
   4. 用户可以从任何页面安全退出登录
-**Plans**: TBD
+**Plans**: 5 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 01-01-PLAN.md — 初始化 Next.js 15 项目和 Supabase 基础设施
+- [ ] 01-02-PLAN.md — 创建 Supabase 客户端工具和 Middleware 会话管理
+- [ ] 01-03-PLAN.md — 创建认证表单验证和 Server Actions
+- [ ] 01-04-PLAN.md — 创建登录和注册页面 UI
+- [ ] 01-05-PLAN.md — 实现路由保护和用户导航
 
 ### Phase 2: 核心训练功能
 **Goal**: 用户可以快速记录训练并查看历史数据
@@ -53,9 +60,9 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 基础设施与认证 | 0/0 | Not started | - |
+| 1. 基础设施与认证 | 0/5 | Planned | - |
 | 2. 核心训练功能 | 0/0 | Not started | - |
 | 3. 团队协作 | 0/0 | Not started | - |
 
 ---
-*Last updated: 2026-04-19 after roadmap creation*
+*Last updated: 2026-04-19 after Phase 1 planning*
