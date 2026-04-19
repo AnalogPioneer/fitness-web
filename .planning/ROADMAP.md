@@ -1,0 +1,61 @@
+# Roadmap: 健身训练追踪系统
+
+**Created:** 2026-04-19
+**Granularity:** coarse
+**Total Phases:** 3
+
+## Phases
+
+- [ ] **Phase 1: 基础设施与认证** - 用户账号系统和项目基础
+- [ ] **Phase 2: 核心训练功能** - 训练记录和历史查看
+- [ ] **Phase 3: 团队协作** - 小组功能和成员互相查看
+
+## Phase Details
+
+### Phase 1: 基础设施与认证
+**Goal**: 用户可以安全地创建账号并访问系统
+**Depends on**: Nothing (first phase)
+**Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04
+**Success Criteria** (what must be TRUE):
+  1. 用户可以使用邮箱和密码注册新账号
+  2. 用户可以使用邮箱和密码登录系统
+  3. 用户登录状态在浏览器刷新后保持
+  4. 用户可以从任何页面安全退出登录
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 2: 核心训练功能
+**Goal**: 用户可以快速记录训练并查看历史数据
+**Depends on**: Phase 1
+**Requirements**: WORK-01, WORK-02, WORK-03, WORK-04, WORK-05, WORK-06, HIST-01, HIST-02, HIST-03
+**Success Criteria** (what must be TRUE):
+  1. 用户可以创建新的训练记录并添加动作(包括动作名称、组数、次数、重量、休息时间)
+  2. 用户可以在训练中使用休息计时器
+  3. 用户可以编辑和删除已记录的训练数据
+  4. 用户可以查看自己的历史训练记录列表
+  5. 用户可以查看单次训练的详细信息并按日期筛选
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 3: 团队协作
+**Goal**: 团队成员可以互相查看训练记录实现互相监督
+**Depends on**: Phase 2
+**Requirements**: TEAM-01, TEAM-02, TEAM-03, TEAM-04, TEAM-05
+**Success Criteria** (what must be TRUE):
+  1. 用户可以创建训练小组并生成邀请码
+  2. 用户可以通过邀请码加入训练小组
+  3. 用户可以查看小组成员列表
+  4. 小组成员可以查看彼此的训练记录和历史
+**Plans**: TBD
+**UI hint**: yes
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. 基础设施与认证 | 0/0 | Not started | - |
+| 2. 核心训练功能 | 0/0 | Not started | - |
+| 3. 团队协作 | 0/0 | Not started | - |
+
+---
+*Last updated: 2026-04-19 after roadmap creation*
