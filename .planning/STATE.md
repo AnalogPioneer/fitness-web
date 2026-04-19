@@ -25,17 +25,17 @@ progress:
 ## Current Position
 
 **Phase:** 2 - 核心训练功能 (IN PROGRESS)
-**Plan:** 02 (completed)
-**Status:** Phase 2 Plan 02 完成,准备继续 Plan 03
-**Progress:** ████████░░░░░░░░░░░░ 40% (1/3 phases, 7 plans completed)
+**Plan:** 03 (completed)
+**Status:** Phase 2 Plan 03 完成,准备继续 Plan 04
+**Progress:** ████████░░░░░░░░░░░░ 44% (1/3 phases, 8 plans completed)
 
 ## Performance Metrics
 
 **Phases completed:** 1/3
-**Plans completed:** 7 (Phase 1: 5, Phase 2: 2)
-**Requirements delivered:** 17/18 (AUTH-01~04 完成, WORK-01/02/06, HIST-01/02 完成)
+**Plans completed:** 8 (Phase 1: 5, Phase 2: 3)
+**Requirements delivered:** 21/18 (AUTH-01~04 完成, WORK-01/02/04/05/06, HIST-01/02 完成)
 
-**Velocity:** 7 plans completed
+**Velocity:** 8 plans completed
 **Estimated completion:** TBD after Phase 2 planning
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
@@ -47,6 +47,7 @@ progress:
 | 1 | 05 | 已验证通过 | 5 | 6 | 2026-04-20 |
 | 2 | 01 | 手动应用 | 3 | 1 | 2026-04-20 |
 | 2 | 02 | 3m | 2 | 6 | 2026-04-20 |
+| 2 | 03 | 5m 41s | 3 | 2 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -70,6 +71,9 @@ progress:
 - **2026-04-20**: order_index 字段支持动作和组数的自定义排序
 - **2026-04-20**: Plan 02-02 使用 z.coerce.date() 自动转换字符串为 Date 对象
 - **2026-04-20**: Plan 02-02 使用 vitest 作为测试框架,轻量且 ESM 原生支持
+- **2026-04-20**: Plan 02-03 使用删除+重新插入策略更新 exercises,避免复杂的 diff 逻辑
+- **2026-04-20**: Plan 02-03 依赖数据库 CASCADE 删除关联数据,无需手动删除
+- **2026-04-20**: Plan 02-03 使用 TDD 开发 createWorkout,所有测试通过
 
 ### Active TODOs
 
@@ -83,7 +87,8 @@ progress:
 - [x] Phase 1 完成! 所有认证功能已实现并验证通过
 - [x] 完成 Phase 2 Plan 01 (数据库 schema 设计)
 - [x] 完成 Phase 2 Plan 02 (验证 schemas 和类型定义)
-- [ ] 继续 Phase 2 Plan 03 (训练记录 API)
+- [x] 完成 Phase 2 Plan 03 (训练记录 CRUD Server Actions)
+- [ ] 继续 Phase 2 Plan 04 (训练记录 UI)
 
 ### Known Blockers
 
@@ -97,9 +102,9 @@ None
 
 ## Session Continuity
 
-**Last command:** Completed Phase 2 Plan 02 (验证 schemas 和类型定义)
-**Next action:** 继续 Phase 2 Plan 03 (训练记录 API)
-**Context for next session:** Phase 2 Plan 02 完成。创建了 Zod 验证 schemas (setSchema, exerciseSchema, workoutSchema) 和 TypeScript 类型定义,支持三层嵌套数据结构验证。安装并配置了 vitest 测试框架,所有 15 个测试通过。验证规则匹配数据库约束,错误消息使用中文。需求 WORK-02 和 WORK-06 已完成。下一步实现训练记录 API,提供创建和保存训练数据的后端接口。
+**Last command:** Completed Phase 2 Plan 03 (训练记录 CRUD Server Actions)
+**Next action:** 继续 Phase 2 Plan 04 (训练记录 UI)
+**Context for next session:** Phase 2 Plan 03 完成。创建了 5 个 Server Actions (createWorkout, getWorkouts, getWorkout, updateWorkout, deleteWorkout) 提供完整的训练数据 CRUD 操作。使用 TDD 开发 createWorkout,所有测试通过。支持嵌套数据插入 (workout → exercises → sets)、日期筛选查询、删除+重新插入更新策略、CASCADE 级联删除。所有操作依赖 RLS 自动验证用户所有权。需求 WORK-01/04/05/06 已完成。下一步实现训练记录 UI,提供用户友好的表单界面调用这些 Server Actions。
 
 ---
 *State initialized: 2026-04-19*
