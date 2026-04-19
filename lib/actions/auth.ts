@@ -66,7 +66,7 @@ export async function register(formData: FormData) {
  * 流程:
  * 1. 验证表单输入
  * 2. 调用 Supabase Auth signInWithPassword
- * 3. 跳转到原始页面或主页
+ * 3. 跳转到 callbackUrl 或主页 (per CONTEXT.md D-10)
  *
  * 错误处理 (per CONTEXT.md D-04):
  * - 使用通用错误消息("邮箱或密码错误"),防止账号探测
@@ -79,6 +79,9 @@ export async function login(formData: FormData) {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   }
+
+  // 获取 callbackUrl (如果有)
+  const callbackUrl = formData.get('callbackUrl') as string | null
 
   // 2. 验证输入
   const validated = loginSchema.safeParse(rawData)
@@ -101,11 +104,9 @@ export async function login(formData: FormData) {
     return { error: '邮箱或密码错误,请重试' }
   }
 
-  // 4. 登录成功,跳转
-  // TODO: 实现重定向到原始页面 (per CONTEXT.md D-10)
-  // 当前先跳转到主页,后续在路由保护中实现 callbackUrl
+  // 4. 登录成功,跳转到 callbackUrl 或主页 (per CONTEXT.md D-10)
   revalidatePath('/', 'layout')
-  redirect('/')
+  redirect(callbackUrl && callbackUrl.startsWith('/') ? callbackUrl : '/')
 }
 
 /**
