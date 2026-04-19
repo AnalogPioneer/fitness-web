@@ -11,7 +11,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **AUTH-01**: 用户可以使用邮箱和密码注册账号
 - [ ] **AUTH-02**: 用户可以使用邮箱和密码登录系统
-- [ ] **AUTH-03**: 用户会话在浏览器刷新后保持登录状态
+- [x] **AUTH-03**: 用户会话在浏览器刷新后保持登录状态
 - [ ] **AUTH-04**: 用户可以安全退出登录
 
 ### 训练记录 (Workout Recording)
@@ -83,7 +83,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | AUTH-01 | Phase 1 | Pending |
 | AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Complete |
 | AUTH-04 | Phase 1 | Pending |
 | WORK-01 | Phase 2 | Pending |
 | WORK-02 | Phase 2 | Pending |
