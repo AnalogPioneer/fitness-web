@@ -7,7 +7,7 @@
 ## Phases
 
 - [x] **Phase 1: 基础设施与认证** - 用户账号系统和项目基础
-- [ ] **Phase 2: 核心训练功能** - 训练记录和历史查看
+- [x] **Phase 2: 核心训练功能** - 训练记录和历史查看
 - [ ] **Phase 3: 团队协作** - 小组功能和成员互相查看
 
 ## Phase Details
@@ -70,8 +70,8 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 基础设施与认证 | 5/5 | Complete | 2026-04-20 |
-| 2. 核心训练功能 | 5/6 | In progress | - |
+| 2. 核心训练功能 | 6/6 | Complete | 2026-04-20 |
 | 3. 团队协作 | 0/0 | Not started | - |
 
 ---
-*Last updated: 2026-04-20 after Phase 2 planning*
+*Last updated: 2026-04-20 after Phase 2 completion*
