@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-04-20T04:00:00.000Z",
+  "phase": "02",
+  "phase_name": "核心训练功能",
+  "phase_dir": ".planning/phases/02-核心训练功能",
+  "plan": "UAT",
+  "task": 1,
+  "total_tasks": 5,
+  "status": "blocked",
+  "completed_tasks": [
+    {
+      "id": "02-01",
+      "name": "创建数据库 schema 和 RLS 策略",
+      "status": "done",
+      "commit": "dd4f392"
+    },
+    {
+      "id": "02-02",
+      "name": "创建训练数据验证 schema 和类型定义",
+      "status": "done",
+      "commit": "ac85a0e"
+    },
+    {
+      "id": "02-03",
+      "name": "创建训练 CRUD Server Actions",
+      "status": "done",
+      "commit": "cffcc13"
+    },
+    {
+      "id": "02-04",
+      "name": "创建训练记录表单",
+      "status": "done",
+      "commit": "292195d"
+    },
+    {
+      "id": "02-05",
+      "name": "创建休息计时器组件",
+      "status": "done",
+      "commit": "cba20a8"
+    },
+    {
+      "id": "02-06",
+      "name": "创建训练历史列表和详情页面",
+      "status": "done",
+      "commit": "48b877b"
+    },
+    {
+      "id": "02-07",
+      "name": "修复表单验证问题",
+      "status": "done",
+      "commit": "e1c2b67"
+    },
+    {
+      "id": "02-08",
+      "name": "为休息计时器添加手动输入",
+      "status": "done",
+      "commit": "9c324ac"
+    },
+    {
+      "id": "UAT-1",
+      "name": "创建训练记录并添加动作",
+      "status": "blocked",
+      "progress": "发现 blocker: 数据库 migration 未应用"
+    }
+  ],
+  "remaining_tasks": [
+    {
+      "id": "UAT-1",
+      "name": "创建训练记录并添加动作(重测)",
+      "status": "blocked",
+      "blocker": "需要应用数据库 migration"
+    },
+    {
+      "id": "UAT-2",
+      "name": "使用休息计时器",
+      "status": "not_started"
+    },
+    {
+      "id": "UAT-3",
+      "name": "查看训练历史列表",
+      "status": "not_started"
+    },
+    {
+      "id": "UAT-4",
+      "name": "查看训练详情",
+      "status": "not_started"
+    },
+    {
+      "id": "UAT-5",
+      "name": "删除训练记录",
+      "status": "not_started"
+    }
+  ],
+  "blockers": [
+    {
+      "description": "数据库 migration 未应用 - workouts/exercises/sets 表不存在",
+      "type": "human_action",
+      "workaround": "运行 npx supabase db push 或在 Dashboard 手动执行 SQL"
+    }
+  ],
+  "human_actions_pending": [
+    {
+      "action": "应用 Supabase migration",
+      "context": "运行 npx supabase db push 将 20260420000000_create_workouts.sql 应用到数据库",
+      "blocking": true
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "更新表单默认值为 reps: 1 而非放宽验证规则",
+      "rationale": "reps >= 1 是合理的业务规则,0 次数没有意义",
+      "phase": "02"
+    },
+    {
+      "decision": "为计时器添加手动输入而非仅提供预设",
+      "rationale": "给用户更大灵活性,不同动作休息时间差异大",
+      "phase": "02"
+    }
+  ],
+  "uncommitted_files": [
+    ".claude/settings.local.json",
+    ".planning/STATE.md",
+    "app/(auth)/login/page.tsx",
+    "app/globals.css",
+    "components/user-nav.tsx",
+    "lib/actions/auth.ts",
+    "tsconfig.json",
+    ".planning/debug/",
+    "components/ui/form.tsx"
+  ],
+  "next_action": "确认 Supabase migration 已应用,然后运行 /gsd-verify-work 2 继续 UAT 测试",
+  "context_notes": "Phase 2 代码全部完成且验证通过,但 UAT 发现数据库 schema 未应用。这是 Plan 02-01 Task 2 要求的人工操作,需要用户执行 npx supabase db push。应用后应该可以通过所有 UAT 测试。"
+}
