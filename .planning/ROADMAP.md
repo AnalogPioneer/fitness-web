@@ -25,7 +25,7 @@
 **UI hint**: yes
 
 Plans:
-- [ ] 01-01-PLAN.md — 初始化 Next.js 15 项目和 Supabase 基础设施
+- [x] 01-01-PLAN.md — 初始化 Next.js 15 项目和 Supabase 基础设施
 - [ ] 01-02-PLAN.md — 创建 Supabase 客户端工具和 Middleware 会话管理
 - [ ] 01-03-PLAN.md — 创建认证表单验证和 Server Actions
 - [ ] 01-04-PLAN.md — 创建登录和注册页面 UI
@@ -60,9 +60,9 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 基础设施与认证 | 0/5 | Planned | - |
+| 1. 基础设施与认证 | 1/5 | In Progress | - |
 | 2. 核心训练功能 | 0/0 | Not started | - |
 | 3. 团队协作 | 0/0 | Not started | - |
 
 ---
-*Last updated: 2026-04-19 after Phase 1 planning*
+*Last updated: 2026-04-19 23:06 after Plan 01-01 completion*
