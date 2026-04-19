@@ -135,3 +135,93 @@ export async function getWorkout(workoutId: string) {
   if (error) return { error: '获取训练详情失败' }
   return { data }
 }
+
+/**
+ * 更新训练记录 Server Action
+ *
+ * 策略: 删除旧的 exercises 和 sets,重新插入新数据
+ * (简化实现,避免复杂的 diff 逻辑)
+ *
+ * @param workoutId - 训练记录 ID
+ * @param data - 新的训练数据
+ * @returns { success: true } 或 { error: string }
+ */
+export async function updateWorkout(workoutId: string, data: WorkoutInput) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  // 验证输入
+  const validated = workoutSchema.safeParse(data)
+  if (!validated.success) {
+    return { error: validated.error.errors[0].message }
+  }
+
+  // 1. 更新 workout 基本信息
+  const { error: updateError } = await supabase
+    .from('workouts')
+    .update({
+      date: validated.data.date.toISOString(),
+      notes: validated.data.notes || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', workoutId)
+
+  if (updateError) return { error: '更新训练记录失败' }
+
+  // 2. 删除旧的 exercises (CASCADE 会自动删除 sets)
+  await supabase.from('exercises').delete().eq('workout_id', workoutId)
+
+  // 3. 重新插入 exercises 和 sets (复用 createWorkout 的逻辑)
+  for (const [exerciseIndex, exercise] of validated.data.exercises.entries()) {
+    const { data: ex, error: exError } = await supabase
+      .from('exercises')
+      .insert({
+        workout_id: workoutId,
+        name: exercise.name,
+        rest_seconds: exercise.restSeconds,
+        order_index: exerciseIndex,
+      })
+      .select()
+      .single()
+
+    if (exError) continue
+
+    const setsToInsert = exercise.sets.map((set, setIndex) => ({
+      exercise_id: ex.id,
+      reps: set.reps,
+      weight: set.weight,
+      order_index: setIndex,
+    }))
+
+    await supabase.from('sets').insert(setsToInsert)
+  }
+
+  revalidatePath('/workouts')
+  revalidatePath(`/workouts/${workoutId}`)
+  return { success: true }
+}
+
+/**
+ * 删除训练记录 Server Action
+ *
+ * CASCADE 自动删除关联的 exercises 和 sets
+ *
+ * @param workoutId - 训练记录 ID
+ * @returns { success: true } 或 { error: string }
+ */
+export async function deleteWorkout(workoutId: string) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const { error } = await supabase
+    .from('workouts')
+    .delete()
+    .eq('id', workoutId)
+
+  if (error) return { error: '删除训练记录失败' }
+
+  revalidatePath('/workouts')
+  return { success: true }
+}
