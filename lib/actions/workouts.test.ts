@@ -3,20 +3,19 @@ import { createWorkout } from './workouts'
 import type { WorkoutInput } from '@/lib/types/workouts'
 
 // Mock Supabase client
+const mockGetUser = vi.fn()
+const mockFrom = vi.fn()
+
 vi.mock('@/lib/supabase/server', () => ({
   createClient: vi.fn(() => ({
     auth: {
-      getUser: vi.fn(),
+      getUser: mockGetUser,
     },
-    from: vi.fn(() => ({
-      insert: vi.fn(() => ({
-        select: vi.fn(() => ({
-          single: vi.fn(),
-        })),
-      })),
-    })),
+    from: mockFrom,
   })),
 }))
+
+export { mockGetUser, mockFrom }
 
 // Mock Next.js cache
 vi.mock('next/cache', () => ({
@@ -29,9 +28,7 @@ describe('createWorkout', () => {
   })
 
   it('should return error if user is not authenticated', async () => {
-    const { createClient } = await import('@/lib/supabase/server')
-    const mockClient = await createClient()
-    vi.mocked(mockClient.auth.getUser).mockResolvedValue({
+    mockGetUser.mockResolvedValue({
       data: { user: null },
       error: null,
     } as any)
@@ -54,9 +51,7 @@ describe('createWorkout', () => {
   })
 
   it('should return error if validation fails', async () => {
-    const { createClient } = await import('@/lib/supabase/server')
-    const mockClient = await createClient()
-    vi.mocked(mockClient.auth.getUser).mockResolvedValue({
+    mockGetUser.mockResolvedValue({
       data: { user: { id: 'user-123' } },
       error: null,
     } as any)
@@ -72,11 +67,9 @@ describe('createWorkout', () => {
   })
 
   it('should create workout with nested exercises and sets', async () => {
-    const { createClient } = await import('@/lib/supabase/server')
     const { revalidatePath } = await import('next/cache')
-    const mockClient = await createClient()
 
-    vi.mocked(mockClient.auth.getUser).mockResolvedValue({
+    mockGetUser.mockResolvedValue({
       data: { user: { id: 'user-123' } },
       error: null,
     } as any)
@@ -84,7 +77,7 @@ describe('createWorkout', () => {
     const mockWorkout = { id: 'workout-123', user_id: 'user-123' }
     const mockExercise = { id: 'exercise-123', workout_id: 'workout-123' }
 
-    const mockFrom = vi.fn((table: string) => {
+    mockFrom.mockImplementation((table: string) => {
       if (table === 'workouts') {
         return {
           insert: vi.fn(() => ({
@@ -109,8 +102,6 @@ describe('createWorkout', () => {
         }
       }
     })
-
-    vi.mocked(mockClient.from).mockImplementation(mockFrom as any)
 
     const workoutData: WorkoutInput = {
       date: new Date('2026-04-20'),

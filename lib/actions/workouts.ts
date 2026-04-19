@@ -1,0 +1,76 @@
+'use server'
+
+import { createClient } from '@/lib/supabase/server'
+import { workoutSchema } from '@/lib/validations/workouts'
+import { revalidatePath } from 'next/cache'
+import type { WorkoutInput } from '@/lib/types/workouts'
+
+/**
+ * 创建训练记录 Server Action
+ *
+ * 流程:
+ * 1. 验证用户登录状态
+ * 2. 验证输入数据 (Zod)
+ * 3. 插入 workout 记录
+ * 4. 循环插入 exercises 和 sets
+ * 5. 刷新缓存
+ *
+ * @param data - 训练数据 (包含 exercises 和 sets)
+ * @returns { success: true, workoutId: string } 或 { error: string }
+ */
+export async function createWorkout(data: WorkoutInput) {
+  const supabase = await createClient()
+
+  // 1. 获取认证用户
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  // 2. 验证输入数据
+  const validated = workoutSchema.safeParse(data)
+  if (!validated.success) {
+    return { error: validated.error.errors[0].message }
+  }
+
+  // 3. 插入 workout 记录
+  const { data: workout, error: workoutError } = await supabase
+    .from('workouts')
+    .insert({
+      user_id: user.id,
+      date: validated.data.date.toISOString(),
+      notes: validated.data.notes || null,
+    })
+    .select()
+    .single()
+
+  if (workoutError) return { error: '创建训练记录失败' }
+
+  // 4. 循环插入 exercises 和 sets
+  for (const [exerciseIndex, exercise] of validated.data.exercises.entries()) {
+    const { data: ex, error: exError } = await supabase
+      .from('exercises')
+      .insert({
+        workout_id: workout.id,
+        name: exercise.name,
+        rest_seconds: exercise.restSeconds,
+        order_index: exerciseIndex,
+      })
+      .select()
+      .single()
+
+    if (exError) continue // 跳过失败的 exercise,继续插入其他
+
+    // 插入该 exercise 的所有 sets
+    const setsToInsert = exercise.sets.map((set, setIndex) => ({
+      exercise_id: ex.id,
+      reps: set.reps,
+      weight: set.weight,
+      order_index: setIndex,
+    }))
+
+    await supabase.from('sets').insert(setsToInsert)
+  }
+
+  // 5. 刷新缓存并返回
+  revalidatePath('/workouts')
+  return { success: true, workoutId: workout.id }
+}
