@@ -31,11 +31,11 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
     }
   }, [isActive, seconds])
 
+  // 同步输入框显示当前倒计时值
   useEffect(() => {
-    // 始终同步输入框显示当前倒计时值
     setInputMinutes(Math.floor(seconds / 60))
     setInputSeconds(seconds % 60)
-  }, [seconds])
+  }, [seconds, isActive])
 
   const toggle = () => setIsActive(!isActive)
 
