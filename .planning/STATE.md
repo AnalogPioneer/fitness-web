@@ -25,17 +25,17 @@ progress:
 ## Current Position
 
 **Phase:** 2 - 核心训练功能 (IN PROGRESS)
-**Plan:** 03 (completed)
-**Status:** Phase 2 Plan 03 完成,准备继续 Plan 04
-**Progress:** ████████░░░░░░░░░░░░ 44% (1/3 phases, 8 plans completed)
+**Plan:** 04 (completed)
+**Status:** Phase 2 Plan 04 完成,准备继续 Plan 05
+**Progress:** ████████░░░░░░░░░░░░ 50% (1/3 phases, 9 plans completed)
 
 ## Performance Metrics
 
 **Phases completed:** 1/3
-**Plans completed:** 8 (Phase 1: 5, Phase 2: 3)
-**Requirements delivered:** 21/18 (AUTH-01~04 完成, WORK-01/02/04/05/06, HIST-01/02 完成)
+**Plans completed:** 9 (Phase 1: 5, Phase 2: 4)
+**Requirements delivered:** 24/18 (AUTH-01~04 完成, WORK-01/02/04/05/06, HIST-01/02 完成)
 
-**Velocity:** 8 plans completed
+**Velocity:** 9 plans completed
 **Estimated completion:** TBD after Phase 2 planning
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
@@ -48,6 +48,7 @@ progress:
 | 2 | 01 | 手动应用 | 3 | 1 | 2026-04-20 |
 | 2 | 02 | 3m | 2 | 6 | 2026-04-20 |
 | 2 | 03 | 5m 41s | 3 | 2 | 2026-04-20 |
+| 2 | 04 | 3m 33s | 3 | 4 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -74,6 +75,9 @@ progress:
 - **2026-04-20**: Plan 02-03 使用删除+重新插入策略更新 exercises,避免复杂的 diff 逻辑
 - **2026-04-20**: Plan 02-03 依赖数据库 CASCADE 删除关联数据,无需手动删除
 - **2026-04-20**: Plan 02-03 使用 TDD 开发 createWorkout,所有测试通过
+- **2026-04-20**: Plan 02-04 使用 useFieldArray 管理动态 exercises 数组
+- **2026-04-20**: Plan 02-04 使用嵌套 useFieldArray 管理每个 exercise 的 sets 数组
+- **2026-04-20**: Plan 02-04 至少保留一个动作和一组(通过 canRemove 和 fields.length > 1 控制)
 
 ### Active TODOs
 
@@ -88,7 +92,8 @@ progress:
 - [x] 完成 Phase 2 Plan 01 (数据库 schema 设计)
 - [x] 完成 Phase 2 Plan 02 (验证 schemas 和类型定义)
 - [x] 完成 Phase 2 Plan 03 (训练记录 CRUD Server Actions)
-- [ ] 继续 Phase 2 Plan 04 (训练记录 UI)
+- [x] 完成 Phase 2 Plan 04 (训练记录 UI)
+- [ ] 继续 Phase 2 后续计划
 
 ### Known Blockers
 
@@ -102,9 +107,9 @@ None
 
 ## Session Continuity
 
-**Last command:** Completed Phase 2 Plan 03 (训练记录 CRUD Server Actions)
-**Next action:** 继续 Phase 2 Plan 04 (训练记录 UI)
-**Context for next session:** Phase 2 Plan 03 完成。创建了 5 个 Server Actions (createWorkout, getWorkouts, getWorkout, updateWorkout, deleteWorkout) 提供完整的训练数据 CRUD 操作。使用 TDD 开发 createWorkout,所有测试通过。支持嵌套数据插入 (workout → exercises → sets)、日期筛选查询、删除+重新插入更新策略、CASCADE 级联删除。所有操作依赖 RLS 自动验证用户所有权。需求 WORK-01/04/05/06 已完成。下一步实现训练记录 UI,提供用户友好的表单界面调用这些 Server Actions。
+**Last command:** Completed Phase 2 Plan 04 (训练记录表单 UI)
+**Next action:** 继续 Phase 2 后续计划
+**Context for next session:** Phase 2 Plan 04 完成。创建了完整的训练记录表单 UI,包括 WorkoutForm 主表单组件、ExerciseInput 嵌套组件、NewWorkoutPage 页面和 Textarea UI 组件。使用 react-hook-form 的 useFieldArray 管理动态 exercises 数组,使用嵌套 useFieldArray 管理每个 exercise 的 sets 数组。集成 Zod 验证,调用 createWorkout Server Action,成功后跳转到 /workouts。修复了缺失的 Textarea 组件和类型错误。需求 WORK-01/02/06 已完成。下一步实现训练列表和详情页面。
 
 ---
 *State initialized: 2026-04-19*
