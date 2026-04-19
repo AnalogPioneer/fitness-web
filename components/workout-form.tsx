@@ -45,7 +45,7 @@ export function WorkoutForm() {
     const result = await createWorkout(data)
 
     if ('error' in result) {
-      setError(result.error)
+      setError(result.error || 'An error occurred')
       setIsSubmitting(false)
     } else {
       router.push('/workouts')
