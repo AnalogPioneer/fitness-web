@@ -74,3 +74,64 @@ export async function createWorkout(data: WorkoutInput) {
   revalidatePath('/workouts')
   return { success: true, workoutId: workout.id }
 }
+
+/**
+ * 获取训练记录列表 Server Action
+ *
+ * 支持日期范围筛选,RLS 自动过滤当前用户的数据
+ *
+ * @param filters - 可选的日期筛选条件
+ * @returns { data: Workout[] } 或 { error: string }
+ */
+export async function getWorkouts(filters?: { startDate?: string; endDate?: string }) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  let query = supabase
+    .from('workouts')
+    .select('*')
+    .order('date', { ascending: false })
+
+  // 应用日期筛选
+  if (filters?.startDate) {
+    query = query.gte('date', filters.startDate)
+  }
+  if (filters?.endDate) {
+    query = query.lte('date', filters.endDate)
+  }
+
+  const { data, error } = await query
+
+  if (error) return { error: '获取训练记录失败' }
+  return { data }
+}
+
+/**
+ * 获取单个训练记录详情 Server Action
+ *
+ * 使用嵌套查询一次性获取 workout + exercises + sets
+ *
+ * @param workoutId - 训练记录 ID
+ * @returns { data: WorkoutWithDetails } 或 { error: string }
+ */
+export async function getWorkout(workoutId: string) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const { data, error } = await supabase
+    .from('workouts')
+    .select(`
+      *,
+      exercises (
+        *,
+        sets (*)
+      )
+    `)
+    .eq('id', workoutId)
+    .single()
+
+  if (error) return { error: '获取训练详情失败' }
+  return { data }
+}
