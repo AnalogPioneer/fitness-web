@@ -28,7 +28,7 @@ export function WorkoutForm() {
         {
           name: '',
           restSeconds: 60,
-          sets: [{ reps: 0, weight: 0 }],
+          sets: [{ reps: 1, weight: 0 }],
         },
       ],
     },
@@ -120,7 +120,7 @@ export function WorkoutForm() {
           append({
             name: '',
             restSeconds: 60,
-            sets: [{ reps: 0, weight: 0 }],
+            sets: [{ reps: 1, weight: 0 }],
           })
         }
       >

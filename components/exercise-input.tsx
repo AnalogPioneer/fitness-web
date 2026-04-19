@@ -115,7 +115,7 @@ export default function ExerciseInput({
         type="button"
         variant="outline"
         size="sm"
-        onClick={() => append({ reps: 0, weight: 0 })}
+        onClick={() => append({ reps: 1, weight: 0 })}
       >
         + 添加组
       </Button>
