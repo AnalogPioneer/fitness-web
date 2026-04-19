@@ -25,17 +25,17 @@ progress:
 ## Current Position
 
 **Phase:** 2 - 核心训练功能 (IN PROGRESS)
-**Plan:** 01 (completed)
-**Status:** Phase 2 Plan 01 完成,准备继续 Plan 02
-**Progress:** ████████░░░░░░░░░░░░ 33% (1/3 phases, 6 plans completed)
+**Plan:** 02 (completed)
+**Status:** Phase 2 Plan 02 完成,准备继续 Plan 03
+**Progress:** ████████░░░░░░░░░░░░ 40% (1/3 phases, 7 plans completed)
 
 ## Performance Metrics
 
 **Phases completed:** 1/3
-**Plans completed:** 6 (Phase 1: 5, Phase 2: 1)
-**Requirements delivered:** 15/18 (AUTH-01~04 完成, WORK-01/02/06, HIST-01/02 完成)
+**Plans completed:** 7 (Phase 1: 5, Phase 2: 2)
+**Requirements delivered:** 17/18 (AUTH-01~04 完成, WORK-01/02/06, HIST-01/02 完成)
 
-**Velocity:** 6 plans completed
+**Velocity:** 7 plans completed
 **Estimated completion:** TBD after Phase 2 planning
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
@@ -46,6 +46,7 @@ progress:
 | 1 | 04 | 2m 15s | 3 | 3 | 2026-04-20 |
 | 1 | 05 | 已验证通过 | 5 | 6 | 2026-04-20 |
 | 2 | 01 | 手动应用 | 3 | 1 | 2026-04-20 |
+| 2 | 02 | 3m | 2 | 6 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -67,6 +68,8 @@ progress:
 - **2026-04-20**: Plan 02-01 使用 FOR ALL 策略简化 RLS 配置,覆盖所有 CRUD 操作
 - **2026-04-20**: weight 字段使用 DECIMAL(6,2) 支持 0.01kg 精度
 - **2026-04-20**: order_index 字段支持动作和组数的自定义排序
+- **2026-04-20**: Plan 02-02 使用 z.coerce.date() 自动转换字符串为 Date 对象
+- **2026-04-20**: Plan 02-02 使用 vitest 作为测试框架,轻量且 ESM 原生支持
 
 ### Active TODOs
 
@@ -79,8 +82,8 @@ progress:
 - [x] 完成 Phase 1 Plan 05 (路由保护和用户导航)
 - [x] Phase 1 完成! 所有认证功能已实现并验证通过
 - [x] 完成 Phase 2 Plan 01 (数据库 schema 设计)
-- [ ] 继续 Phase 2 Plan 02 (训练记录 API)
-- [ ] 继续 Phase 2 Plan 03 (历史查看 API)
+- [x] 完成 Phase 2 Plan 02 (验证 schemas 和类型定义)
+- [ ] 继续 Phase 2 Plan 03 (训练记录 API)
 
 ### Known Blockers
 
@@ -94,9 +97,9 @@ None
 
 ## Session Continuity
 
-**Last command:** Completed Phase 2 Plan 01 (数据库 schema 设计)
-**Next action:** 继续 Phase 2 Plan 02 (训练记录 API)
-**Context for next session:** Phase 2 Plan 01 完成。数据库 schema 已创建并应用到 Supabase,包括 workouts, exercises, sets 三张表,配置了 RLS 策略确保用户数据隔离,外键级联删除保证数据完整性,索引优化查询性能。5 个需求(WORK-01/02/06, HIST-01/02)的数据存储基础已就绪。下一步实现训练记录 API,提供创建和保存训练数据的后端接口。
+**Last command:** Completed Phase 2 Plan 02 (验证 schemas 和类型定义)
+**Next action:** 继续 Phase 2 Plan 03 (训练记录 API)
+**Context for next session:** Phase 2 Plan 02 完成。创建了 Zod 验证 schemas (setSchema, exerciseSchema, workoutSchema) 和 TypeScript 类型定义,支持三层嵌套数据结构验证。安装并配置了 vitest 测试框架,所有 15 个测试通过。验证规则匹配数据库约束,错误消息使用中文。需求 WORK-02 和 WORK-06 已完成。下一步实现训练记录 API,提供创建和保存训练数据的后端接口。
 
 ---
 *State initialized: 2026-04-19*
