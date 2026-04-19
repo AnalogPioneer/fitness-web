@@ -28,7 +28,7 @@ Plans:
 - [x] 01-01-PLAN.md — 初始化 Next.js 15 项目和 Supabase 基础设施
 - [x] 01-02-PLAN.md — 创建 Supabase 客户端工具和 Middleware 会话管理
 - [x] 01-03-PLAN.md — 创建认证表单验证和 Server Actions
-- [ ] 01-04-PLAN.md — 创建登录和注册页面 UI
+- [x] 01-04-PLAN.md — 创建登录和注册页面 UI
 - [ ] 01-05-PLAN.md — 实现路由保护和用户导航
 
 ### Phase 2: 核心训练功能
@@ -69,7 +69,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 基础设施与认证 | 3/5 | In Progress | - |
+| 1. 基础设施与认证 | 4/5 | In Progress | - |
 | 2. 核心训练功能 | 0/6 | Not started | - |
 | 3. 团队协作 | 0/0 | Not started | - |
 
