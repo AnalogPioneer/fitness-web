@@ -107,3 +107,26 @@ export async function login(formData: FormData) {
   revalidatePath('/', 'layout')
   redirect('/')
 }
+
+/**
+ * 用户登出 Server Action
+ *
+ * 流程:
+ * 1. 调用 Supabase Auth signOut
+ * 2. 清除会话 cookie
+ * 3. 跳转到登录页
+ */
+export async function logout() {
+  const supabase = await createClient()
+
+  // 1. 调用 Supabase Auth
+  const { error } = await supabase.auth.signOut()
+
+  if (error) {
+    return { error: '退出登录失败,请重试' }
+  }
+
+  // 2. 清除缓存并跳转到登录页
+  revalidatePath('/', 'layout')
+  redirect('/login')
+}
