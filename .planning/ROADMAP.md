@@ -6,7 +6,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: 基础设施与认证** - 用户账号系统和项目基础
+- [x] **Phase 1: 基础设施与认证** - 用户账号系统和项目基础
 - [ ] **Phase 2: 核心训练功能** - 训练记录和历史查看
 - [ ] **Phase 3: 团队协作** - 小组功能和成员互相查看
 
@@ -29,7 +29,7 @@ Plans:
 - [x] 01-02-PLAN.md — 创建 Supabase 客户端工具和 Middleware 会话管理
 - [x] 01-03-PLAN.md — 创建认证表单验证和 Server Actions
 - [x] 01-04-PLAN.md — 创建登录和注册页面 UI
-- [ ] 01-05-PLAN.md — 实现路由保护和用户导航
+- [x] 01-05-PLAN.md — 实现路由保护和用户导航
 
 ### Phase 2: 核心训练功能
 **Goal**: 用户可以快速记录训练并查看历史数据
@@ -69,7 +69,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 基础设施与认证 | 4/5 | In Progress | - |
+| 1. 基础设施与认证 | 5/5 | Complete | 2026-04-20 |
 | 2. 核心训练功能 | 0/6 | Not started | - |
 | 3. 团队协作 | 0/0 | Not started | - |
 
