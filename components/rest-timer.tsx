@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Play, Pause, RotateCcw } from 'lucide-react'
 
 interface RestTimerProps {
@@ -11,6 +12,8 @@ interface RestTimerProps {
 export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
   const [seconds, setSeconds] = useState(initialSeconds)
   const [isActive, setIsActive] = useState(false)
+  const [inputMinutes, setInputMinutes] = useState(Math.floor(initialSeconds / 60))
+  const [inputSeconds, setInputSeconds] = useState(initialSeconds % 60)
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null
@@ -28,6 +31,13 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
     }
   }, [isActive, seconds])
 
+  useEffect(() => {
+    if (!isActive) {
+      setInputMinutes(Math.floor(seconds / 60))
+      setInputSeconds(seconds % 60)
+    }
+  }, [seconds, isActive])
+
   const toggle = () => setIsActive(!isActive)
 
   const reset = () => {
@@ -43,8 +53,34 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
 
   return (
     <div className="flex flex-col items-center gap-4 p-6 border rounded-lg bg-gray-50">
-      <div className="text-5xl font-bold tabular-nums">
-        {formatTime(seconds)}
+      <div className="flex items-center gap-2">
+        <Input
+          type="number"
+          min="0"
+          max="99"
+          value={inputMinutes}
+          onChange={(e) => {
+            const mins = parseInt(e.target.value) || 0
+            setInputMinutes(mins)
+            setSeconds(mins * 60 + inputSeconds)
+          }}
+          className="w-20 text-3xl font-bold text-center tabular-nums"
+          disabled={isActive}
+        />
+        <span className="text-3xl font-bold">:</span>
+        <Input
+          type="number"
+          min="0"
+          max="59"
+          value={inputSeconds}
+          onChange={(e) => {
+            const secs = parseInt(e.target.value) || 0
+            setInputSeconds(secs)
+            setSeconds(inputMinutes * 60 + secs)
+          }}
+          className="w-20 text-3xl font-bold text-center tabular-nums"
+          disabled={isActive}
+        />
       </div>
 
       <div className="flex gap-2">
