@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx get-shit-done-cc@latest *)",
+      "Bash(gsd-sdk *)",
+      "Bash(xargs grep *)",
+      "Bash(node *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "WebSearch",
+      "Bash(npx *)",
+      "WebFetch(domain:stormotion.io)",
+      "WebFetch(domain:www.quora.com)",
+      "WebFetch(domain:roadmap.sh)",
+      "WebFetch(domain:www.freecodecamp.org)",
+      "WebFetch(domain:saigontechnology.com)",
+      "WebFetch(domain:www.nimbleappgenie.com)",
+      "WebFetch(domain:setgraph.app)",
+      "WebFetch(domain:stackoverflow.com)",
+      "WebFetch(domain:www.back4app.com)",
+      "WebFetch(domain:designrevision.com)",
+      "WebFetch(domain:www.bytebase.com)",
+      "WebFetch(domain:autentika.com)",
+      "WebFetch(domain:steady.rocks)"
+    ]
+  }
+}
