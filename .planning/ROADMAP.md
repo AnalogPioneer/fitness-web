@@ -34,15 +34,16 @@ Plans:
 ### Phase 2: 核心训练功能
 **Goal**: 用户可以快速记录训练并查看历史数据
 **Depends on**: Phase 1
-**Requirements**: WORK-01, WORK-02, WORK-03, WORK-04, WORK-05, WORK-06, HIST-01, HIST-02, HIST-03
+**Requirements**: WORK-01, WORK-02, WORK-03, WORK-05, WORK-06, HIST-01, HIST-02
 **Success Criteria** (what must be TRUE):
   1. 用户可以创建新的训练记录并添加动作(包括动作名称、组数、次数、重量、休息时间)
   2. 用户可以在训练中使用休息计时器
-  3. 用户可以编辑和删除已记录的训练数据
+  3. 用户可以删除已记录的训练数据
   4. 用户可以查看自己的历史训练记录列表
-  5. 用户可以查看单次训练的详细信息并按日期筛选
+  5. 用户可以查看单次训练的详细信息
 **Plans**: 6 plans
 **UI hint**: yes
+**Deferred to v2**: WORK-04 (编辑训练), HIST-03 (日期筛选)
 
 Plans:
 - [ ] 02-01-PLAN.md — 创建数据库 schema 和 RLS 策略
