@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import ExerciseInput from './exercise-input'
+import { RestTimer } from './rest-timer'
 
 export function WorkoutForm() {
   const router = useRouter()
@@ -54,6 +55,14 @@ export function WorkoutForm() {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      {/* 组间休息计时器 */}
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <h3 className="text-sm font-medium text-blue-900 mb-2">
+          组间休息计时器
+        </h3>
+        <RestTimer initialSeconds={60} />
+      </div>
+
       {/* 日期输入 */}
       <div>
         <Label htmlFor="date">训练日期</Label>
