@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2 } from 'lucide-react'
@@ -29,6 +30,8 @@ import { Input } from '@/components/ui/input'
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const searchParams = useSearchParams()
+  const callbackUrl = searchParams.get('callbackUrl')
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -47,6 +50,11 @@ export default function LoginPage() {
       const formData = new FormData()
       formData.append('email', data.email)
       formData.append('password', data.password)
+
+      // 传递 callbackUrl 给 Server Action
+      if (callbackUrl) {
+        formData.append('callbackUrl', callbackUrl)
+      }
 
       const result = await login(formData)
 
