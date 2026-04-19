@@ -3,39 +3,39 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-04-20T02:55:00.000Z"
+last_updated: "2026-04-20T03:00:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 5
-  completed_plans: 5
+  completed_plans: 6
   percent: 100
 ---
 
 # State: 健身训练追踪系统
 
-**Last updated:** 2026-04-20 02:55
+**Last updated:** 2026-04-20 03:00
 
 ## Project Reference
 
 **Core Value:** 用户能够快速、准确地记录每次训练的详细数据,并随时查看自己和队友的训练历史。
 
-**Current Focus:** Phase 1 完成! 认证系统全部实现,准备开始 Phase 2 核心训练功能
+**Current Focus:** Phase 2 开始! 数据库 schema 已完成,准备实现训练记录和历史查看功能
 
 ## Current Position
 
-**Phase:** 1 - 基础设施与认证 (COMPLETE)
-**Plan:** 05 (completed)
-**Status:** Phase 1 完成,准备开始 Phase 2
-**Progress:** ████████░░░░░░░░░░░░ 33% (1/3 phases, 5/5 plans in Phase 1)
+**Phase:** 2 - 核心训练功能 (IN PROGRESS)
+**Plan:** 01 (completed)
+**Status:** Phase 2 Plan 01 完成,准备继续 Plan 02
+**Progress:** ████████░░░░░░░░░░░░ 33% (1/3 phases, 6 plans completed)
 
 ## Performance Metrics
 
 **Phases completed:** 1/3
-**Plans completed:** 5/5 (Phase 1 完成)
-**Requirements delivered:** 10/18 (AUTH-01, AUTH-02, AUTH-03, AUTH-04 全部完成)
+**Plans completed:** 6 (Phase 1: 5, Phase 2: 1)
+**Requirements delivered:** 15/18 (AUTH-01~04 完成, WORK-01/02/06, HIST-01/02 完成)
 
-**Velocity:** 5 plans completed (Phase 1 完成)
+**Velocity:** 6 plans completed
 **Estimated completion:** TBD after Phase 2 planning
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
@@ -45,6 +45,7 @@ progress:
 | 1 | 03 | 1m 50s | 3 | 2 | 2026-04-19 |
 | 1 | 04 | 2m 15s | 3 | 3 | 2026-04-20 |
 | 1 | 05 | 已验证通过 | 5 | 6 | 2026-04-20 |
+| 2 | 01 | 手动应用 | 3 | 1 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -63,6 +64,9 @@ progress:
 - **2026-04-20**: Plan 01-05 使用 middleware.ts 实现全局路由保护,避免每个页面重复认证逻辑
 - **2026-04-20**: callbackUrl 验证 startsWith('/') 防止开放重定向攻击
 - **2026-04-20**: 用户导航放在 layout.tsx 中,所有页面共享
+- **2026-04-20**: Plan 02-01 使用 FOR ALL 策略简化 RLS 配置,覆盖所有 CRUD 操作
+- **2026-04-20**: weight 字段使用 DECIMAL(6,2) 支持 0.01kg 精度
+- **2026-04-20**: order_index 字段支持动作和组数的自定义排序
 
 ### Active TODOs
 
@@ -74,8 +78,9 @@ progress:
 - [x] 完成 Phase 1 Plan 04 (认证 UI 组件 - 登录/注册页面)
 - [x] 完成 Phase 1 Plan 05 (路由保护和用户导航)
 - [x] Phase 1 完成! 所有认证功能已实现并验证通过
-- [ ] 开始 Phase 2 规划 (训练记录和历史查看)
-- [ ] 设计训练数据库 schema
+- [x] 完成 Phase 2 Plan 01 (数据库 schema 设计)
+- [ ] 继续 Phase 2 Plan 02 (训练记录 API)
+- [ ] 继续 Phase 2 Plan 03 (历史查看 API)
 
 ### Known Blockers
 
@@ -89,9 +94,9 @@ None
 
 ## Session Continuity
 
-**Last command:** Completed Phase 1 Plan 05 (路由保护和用户导航) - Phase 1 完成!
-**Next action:** 开始 Phase 2 规划 (核心训练功能)
-**Context for next session:** Phase 1 认证系统已完整实现并验证通过。包括:用户注册/登录、会话管理、路由保护(middleware)、用户导航(头像+退出登录)、callbackUrl 重定向。所有 4 个认证需求(AUTH-01 到 AUTH-04)已交付。下一步规划 Phase 2:训练记录和历史查看功能,这是系统的核心价值。
+**Last command:** Completed Phase 2 Plan 01 (数据库 schema 设计)
+**Next action:** 继续 Phase 2 Plan 02 (训练记录 API)
+**Context for next session:** Phase 2 Plan 01 完成。数据库 schema 已创建并应用到 Supabase,包括 workouts, exercises, sets 三张表,配置了 RLS 策略确保用户数据隔离,外键级联删除保证数据完整性,索引优化查询性能。5 个需求(WORK-01/02/06, HIST-01/02)的数据存储基础已就绪。下一步实现训练记录 API,提供创建和保存训练数据的后端接口。
 
 ---
 *State initialized: 2026-04-19*

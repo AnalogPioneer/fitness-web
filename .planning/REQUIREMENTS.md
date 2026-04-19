@@ -16,17 +16,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### 训练记录 (Workout Recording)
 
-- [ ] **WORK-01**: 用户可以创建新的训练记录
-- [ ] **WORK-02**: 用户可以为训练添加动作(包括动作名称、组数、次数、重量、休息时间)
+- [x] **WORK-01**: 用户可以创建新的训练记录
+- [x] **WORK-02**: 用户可以为训练添加动作(包括动作名称、组数、次数、重量、休息时间)
 - [ ] **WORK-03**: 用户可以在训练中使用休息计时器
 - [ ] **WORK-04**: 用户可以编辑已记录的训练数据
 - [ ] **WORK-05**: 用户可以删除训练记录
-- [ ] **WORK-06**: 用户可以保存完整的训练记录
+- [x] **WORK-06**: 用户可以保存完整的训练记录
 
 ### 历史记录 (History)
 
-- [ ] **HIST-01**: 用户可以查看自己的历史训练记录列表
-- [ ] **HIST-02**: 用户可以查看单次训练的详细信息
+- [x] **HIST-01**: 用户可以查看自己的历史训练记录列表
+- [x] **HIST-02**: 用户可以查看单次训练的详细信息
 - [ ] **HIST-03**: 用户可以按日期筛选历史记录
 
 ### 团队协作 (Team Collaboration)
@@ -85,14 +85,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-02 | Phase 1 | Complete |
 | AUTH-03 | Phase 1 | Complete |
 | AUTH-04 | Phase 1 | Complete |
-| WORK-01 | Phase 2 | Pending |
-| WORK-02 | Phase 2 | Pending |
+| WORK-01 | Phase 2 | Complete |
+| WORK-02 | Phase 2 | Complete |
 | WORK-03 | Phase 2 | Pending |
 | WORK-04 | Phase 2 | Pending |
 | WORK-05 | Phase 2 | Pending |
-| WORK-06 | Phase 2 | Pending |
-| HIST-01 | Phase 2 | Pending |
-| HIST-02 | Phase 2 | Pending |
+| WORK-06 | Phase 2 | Complete |
+| HIST-01 | Phase 2 | Complete |
+| HIST-02 | Phase 2 | Complete |
 | HIST-03 | Phase 2 | Pending |
 | TEAM-01 | Phase 3 | Pending |
 | TEAM-02 | Phase 3 | Pending |
@@ -107,4 +107,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-04-19*
-*Last updated: 2026-04-20 after Phase 1 completion*
+*Last updated: 2026-04-20 after Phase 2 Plan 01 completion*
