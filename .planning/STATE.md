@@ -8,7 +8,7 @@ progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 5
-  completed_plans: 6
+  completed_plans: 10
   percent: 100
 ---
 
@@ -25,17 +25,17 @@ progress:
 ## Current Position
 
 **Phase:** 2 - 核心训练功能 (COMPLETED)
-**Plan:** 06 (completed)
+**Plan:** 05 (completed)
 **Status:** Phase 2 完成! 准备开始 Phase 3
-**Progress:** ████████████░░░░░░░░ 67% (2/3 phases, 9 plans completed)
+**Progress:** ████████████░░░░░░░░ 67% (2/3 phases, 10 plans completed)
 
 ## Performance Metrics
 
 **Phases completed:** 2/3
-**Plans completed:** 9 (Phase 1: 5, Phase 2: 4)
-**Requirements delivered:** 24/18 (AUTH-01~04 完成, WORK-01/02/04/05/06, HIST-01/02 完成)
+**Plans completed:** 10 (Phase 1: 5, Phase 2: 5)
+**Requirements delivered:** 25/18 (AUTH-01~04 完成, WORK-01/02/03/04/05/06, HIST-01/02 完成)
 
-**Velocity:** 9 plans completed
+**Velocity:** 10 plans completed
 **Estimated completion:** TBD after Phase 2 planning
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
@@ -50,6 +50,7 @@ progress:
 | 2 | 03 | 5m 41s | 3 | 2 | 2026-04-20 |
 | 2 | 06 | 4m 9s | 4 | 4 | 2026-04-20 |
 | 2 | 04 | 3m 33s | 3 | 4 | 2026-04-20 |
+| 2 | 05 | 1m 25s | 2 | 2 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -80,6 +81,8 @@ progress:
 - **2026-04-20**: Plan 02-04 使用 useFieldArray 管理动态 exercises 数组
 - **2026-04-20**: Plan 02-04 使用嵌套 useFieldArray 管理每个 exercise 的 sets 数组
 - **2026-04-20**: Plan 02-04 至少保留一个动作和一组(通过 canRemove 和 fields.length > 1 控制)
+- **2026-04-20**: Plan 02-05 使用 useEffect cleanup 函数防止计时器内存泄漏
+- **2026-04-20**: Plan 02-05 计时器使用 tabular-nums 确保数字等宽显示
 
 ### Active TODOs
 
@@ -95,6 +98,7 @@ progress:
 - [x] 完成 Phase 2 Plan 02 (验证 schemas 和类型定义)
 - [x] 完成 Phase 2 Plan 03 (训练记录 CRUD Server Actions)
 - [x] 完成 Phase 2 Plan 04 (训练记录 UI)
+- [x] 完成 Phase 2 Plan 05 (休息计时器组件)
 - [x] 完成 Phase 2 Plan 06 (训练历史列表和详情页面)
 - [x] Phase 2 完成! 用户可以记录训练并查看历史数据
 - [ ] 开始 Phase 3 (团队协作功能)
@@ -111,9 +115,9 @@ None
 
 ## Session Continuity
 
-**Last command:** Completed Phase 2 Plan 06 (训练历史列表和详情页面)
-**Next action:** 开始 Phase 3 (团队协作功能)
-**Context for next session:** Phase 2 完成! Plan 06 创建了完整的训练历史查看功能,包括 WorkoutCard 组件、WorkoutDetail 组件、训练列表页面(/workouts)和详情页面(/workouts/[id])。使用 date-fns zhCN locale 实现中文日期格式化。列表页为 Server Component 调用 getWorkouts,详情组件为 Client Component 支持删除操作。删除使用 confirm() 确认对话框防止误删。需求 HIST-01/02 已完成。Phase 2 所有核心训练功能已实现:用户可以记录训练(表单 UI)、查看历史列表、查看详情、删除训练。下一步开始 Phase 3 团队协作功能。
+**Last command:** Completed Phase 2 Plan 05 (休息计时器组件)
+**Next action:** 继续 Phase 2 或开始 Phase 3
+**Context for next session:** Plan 02-05 完成! 创建了 RestTimer 组件支持倒计时/启动/暂停/重置功能,并集成到训练表单顶部。使用 useEffect + setInterval 实现倒计时,cleanup 函数防止内存泄漏。计时器使用蓝色背景区分,tabular-nums 确保数字等宽显示。需求 WORK-03 已完成。Phase 2 核心训练功能持续完善中。
 
 ---
 *State initialized: 2026-04-19*

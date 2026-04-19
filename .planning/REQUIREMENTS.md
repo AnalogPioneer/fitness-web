@@ -18,9 +18,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **WORK-01**: 用户可以创建新的训练记录
 - [x] **WORK-02**: 用户可以为训练添加动作(包括动作名称、组数、次数、重量、休息时间)
-- [ ] **WORK-03**: 用户可以在训练中使用休息计时器
+- [x] **WORK-03**: 用户可以在训练中使用休息计时器
 - [ ] **WORK-04**: 用户可以编辑已记录的训练数据
-- [ ] **WORK-05**: 用户可以删除训练记录
+- [x] **WORK-05**: 用户可以删除训练记录
 - [x] **WORK-06**: 用户可以保存完整的训练记录
 
 ### 历史记录 (History)
@@ -87,9 +87,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-04 | Phase 1 | Complete |
 | WORK-01 | Phase 2 | Complete |
 | WORK-02 | Phase 2 | Complete |
-| WORK-03 | Phase 2 | Pending |
+| WORK-03 | Phase 2 | Complete |
 | WORK-04 | Phase 2 | Pending |
-| WORK-05 | Phase 2 | Pending |
+| WORK-05 | Phase 2 | Complete |
 | WORK-06 | Phase 2 | Complete |
 | HIST-01 | Phase 2 | Complete |
 | HIST-02 | Phase 2 | Complete |

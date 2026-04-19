@@ -46,12 +46,12 @@ Plans:
 **Deferred to v2**: WORK-04 (编辑训练), HIST-03 (日期筛选)
 
 Plans:
-- [ ] 02-01-PLAN.md — 创建数据库 schema 和 RLS 策略
-- [ ] 02-02-PLAN.md — 创建训练数据验证 schema 和类型定义
-- [ ] 02-03-PLAN.md — 创建训练 CRUD Server Actions
-- [ ] 02-04-PLAN.md — 创建训练记录表单(动态动作和组数)
-- [ ] 02-05-PLAN.md — 创建休息计时器组件
-- [ ] 02-06-PLAN.md — 创建训练历史列表和详情页面
+- [x] 02-01-PLAN.md — 创建数据库 schema 和 RLS 策略
+- [x] 02-02-PLAN.md — 创建训练数据验证 schema 和类型定义
+- [x] 02-03-PLAN.md — 创建训练 CRUD Server Actions
+- [x] 02-04-PLAN.md — 创建训练记录表单(动态动作和组数)
+- [x] 02-05-PLAN.md — 创建休息计时器组件
+- [x] 02-06-PLAN.md — 创建训练历史列表和详情页面
 
 ### Phase 3: 团队协作
 **Goal**: 团队成员可以互相查看训练记录实现互相监督
@@ -70,7 +70,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 基础设施与认证 | 5/5 | Complete | 2026-04-20 |
-| 2. 核心训练功能 | 0/6 | Not started | - |
+| 2. 核心训练功能 | 5/6 | In progress | - |
 | 3. 团队协作 | 0/0 | Not started | - |
 
 ---
