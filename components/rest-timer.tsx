@@ -14,6 +14,7 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
   const [isActive, setIsActive] = useState(false)
   const [inputMinutes, setInputMinutes] = useState(Math.floor(initialSeconds / 60))
   const [inputSeconds, setInputSeconds] = useState(initialSeconds % 60)
+  const [lastSetTime, setLastSetTime] = useState(initialSeconds)
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null
@@ -40,7 +41,7 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
   const toggle = () => setIsActive(!isActive)
 
   const reset = () => {
-    setSeconds(initialSeconds)
+    setSeconds(lastSetTime)
     setIsActive(false)
   }
 
@@ -61,7 +62,9 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
           onChange={(e) => {
             const mins = parseInt(e.target.value) || 0
             setInputMinutes(mins)
-            setSeconds(mins * 60 + inputSeconds)
+            const newTime = mins * 60 + inputSeconds
+            setSeconds(newTime)
+            setLastSetTime(newTime)
           }}
           className="w-20 text-3xl font-bold text-center tabular-nums"
           disabled={isActive}
@@ -75,7 +78,9 @@ export function RestTimer({ initialSeconds = 60 }: RestTimerProps) {
           onChange={(e) => {
             const secs = parseInt(e.target.value) || 0
             setInputSeconds(secs)
-            setSeconds(inputMinutes * 60 + secs)
+            const newTime = inputMinutes * 60 + secs
+            setSeconds(newTime)
+            setLastSetTime(newTime)
           }}
           className="w-20 text-3xl font-bold text-center tabular-nums"
           disabled={isActive}
