@@ -66,7 +66,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01-PLAN.md — 创建 teams 和 team_members 表,配置 RLS 策略和自动创建小组触发器
+- [x] 03-01-PLAN.md — 创建 teams 和 team_members 表,配置 RLS 策略和自动创建小组触发器
 - [ ] 03-02-PLAN.md — 创建团队管理 Server Actions (查询小组、重置邀请码、加入小组、查询成员)
 - [ ] 03-03-PLAN.md — 扩展 workouts RLS 策略和 Server Actions 支持小组可见性
 - [ ] 03-04-PLAN.md — 创建团队管理 UI 和成员筛选器

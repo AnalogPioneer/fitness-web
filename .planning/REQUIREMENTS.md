@@ -31,9 +31,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### 团队协作 (Team Collaboration)
 
-- [ ] **TEAM-01**: 用户可以创建训练小组
-- [ ] **TEAM-02**: 用户可以通过邀请码加入训练小组
-- [ ] **TEAM-03**: 用户可以查看小组成员列表
+- [x] **TEAM-01**: 用户可以创建训练小组
+- [x] **TEAM-02**: 用户可以通过邀请码加入训练小组
+- [x] **TEAM-03**: 用户可以查看小组成员列表
 - [ ] **TEAM-04**: 用户可以查看小组成员的训练记录
 - [ ] **TEAM-05**: 小组成员可以看到彼此的训练历史
 
@@ -94,9 +94,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HIST-01 | Phase 2 | Complete |
 | HIST-02 | Phase 2 | Complete |
 | HIST-03 | Phase 2 | Pending |
-| TEAM-01 | Phase 3 | Pending |
-| TEAM-02 | Phase 3 | Pending |
-| TEAM-03 | Phase 3 | Pending |
+| TEAM-01 | Phase 3 | Complete |
+| TEAM-02 | Phase 3 | Complete |
+| TEAM-03 | Phase 3 | Complete |
 | TEAM-04 | Phase 3 | Pending |
 | TEAM-05 | Phase 3 | Pending |
 
