@@ -41,18 +41,20 @@ export async function register(formData: FormData) {
     email,
     password,
     options: {
-      // 可选邮箱验证 (per CONTEXT.md D-07)
-      // emailRedirectTo 设置为主页,验证后自动跳转
+      // 开发环境：禁用邮箱验证以避免速率限制
       emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/`,
     },
   })
 
   if (error) {
+    // 临时显示详细错误信息用于调试
+    console.error('Supabase signUp error:', error)
     // 具体错误消息 (per CONTEXT.md D-04)
     if (error.message.includes('already registered')) {
       return { error: '该邮箱已被使用' }
     }
-    return { error: '注册失败,请检查邮箱格式或稍后重试' }
+    // 临时返回详细错误信息
+    return { error: `注册失败: ${error.message}` }
   }
 
   // 4. 注册成功,自动登录并跳转 (per CONTEXT.md D-08)

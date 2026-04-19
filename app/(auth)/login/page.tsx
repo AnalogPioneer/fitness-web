@@ -46,27 +46,22 @@ export default function LoginPage() {
     setIsLoading(true)
     setError(null)
 
-    try {
-      const formData = new FormData()
-      formData.append('email', data.email)
-      formData.append('password', data.password)
+    const formData = new FormData()
+    formData.append('email', data.email)
+    formData.append('password', data.password)
 
-      // 传递 callbackUrl 给 Server Action
-      if (callbackUrl) {
-        formData.append('callbackUrl', callbackUrl)
-      }
+    // 传递 callbackUrl 给 Server Action
+    if (callbackUrl) {
+      formData.append('callbackUrl', callbackUrl)
+    }
 
-      const result = await login(formData)
+    const result = await login(formData)
 
-      if (result?.error) {
-        setError(result.error)
-        setIsLoading(false)
-      }
-      // 成功时 Server Action 会 redirect,不需要处理
-    } catch (err) {
-      setError('网络错误,请稍后重试')
+    if (result?.error) {
+      setError(result.error)
       setIsLoading(false)
     }
+    // 成功时 Server Action 会 redirect,不需要处理
   }
 
   return (

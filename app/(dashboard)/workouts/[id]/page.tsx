@@ -10,7 +10,8 @@ interface WorkoutPageProps {
 }
 
 export default async function WorkoutPage({ params }: WorkoutPageProps) {
-  const result = await getWorkout(params.id)
+  const { id } = await params
+  const result = await getWorkout(id)
 
   if ('error' in result) {
     notFound()
