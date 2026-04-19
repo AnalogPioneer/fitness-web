@@ -62,8 +62,14 @@ Plans:
   2. 用户可以通过邀请码加入训练小组
   3. 用户可以查看小组成员列表
   4. 小组成员可以查看彼此的训练记录和历史
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 03-01-PLAN.md — 创建 teams 和 team_members 表,配置 RLS 策略和自动创建小组触发器
+- [ ] 03-02-PLAN.md — 创建团队管理 Server Actions (查询小组、重置邀请码、加入小组、查询成员)
+- [ ] 03-03-PLAN.md — 扩展 workouts RLS 策略和 Server Actions 支持小组可见性
+- [ ] 03-04-PLAN.md — 创建团队管理 UI 和成员筛选器
 
 ## Progress
 
@@ -71,7 +77,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. 基础设施与认证 | 5/5 | Complete | 2026-04-20 |
 | 2. 核心训练功能 | 6/6 | Complete | 2026-04-20 |
-| 3. 团队协作 | 0/0 | Not started | - |
+| 3. 团队协作 | 0/4 | Not started | - |
 
 ---
-*Last updated: 2026-04-20 after Phase 2 completion*
+*Last updated: 2026-04-20 after Phase 3 planning*
