@@ -41,8 +41,16 @@ Plans:
   3. 用户可以编辑和删除已记录的训练数据
   4. 用户可以查看自己的历史训练记录列表
   5. 用户可以查看单次训练的详细信息并按日期筛选
-**Plans**: TBD
+**Plans**: 6 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 02-01-PLAN.md — 创建数据库 schema 和 RLS 策略
+- [ ] 02-02-PLAN.md — 创建训练数据验证 schema 和类型定义
+- [ ] 02-03-PLAN.md — 创建训练 CRUD Server Actions
+- [ ] 02-04-PLAN.md — 创建训练记录表单(动态动作和组数)
+- [ ] 02-05-PLAN.md — 创建休息计时器组件
+- [ ] 02-06-PLAN.md — 创建训练历史列表和详情页面
 
 ### Phase 3: 团队协作
 **Goal**: 团队成员可以互相查看训练记录实现互相监督
@@ -61,8 +69,8 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 基础设施与认证 | 3/5 | In Progress | - |
-| 2. 核心训练功能 | 0/0 | Not started | - |
+| 2. 核心训练功能 | 0/6 | Not started | - |
 | 3. 团队协作 | 0/0 | Not started | - |
 
 ---
-*Last updated: 2026-04-19 23:10 after Plan 01-03 completion*
+*Last updated: 2026-04-20 after Phase 2 planning*
