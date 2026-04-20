@@ -24,19 +24,19 @@ progress:
 
 ## Current Position
 
-**Phase:** 3 - 团队协作 (IN PROGRESS)
-**Plan:** 03 (completed)
-**Status:** Phase 3 进行中 - 团队协作功能开发
+**Phase:** 3 - 团队协作 (COMPLETED)
+**Plan:** 04 (completed)
+**Status:** Phase 3 完成 - 团队协作功能全部实现
 **Progress:** [██████████] 100%
 
 ## Performance Metrics
 
-**Phases completed:** 2/3
-**Plans completed:** 17 (Phase 1: 5, Phase 2: 5, Phase 3: 3)
+**Phases completed:** 3/3
+**Plans completed:** 18 (Phase 1: 5, Phase 2: 5, Phase 3: 4)
 **Requirements delivered:** TEAM-01, TEAM-02, TEAM-03, TEAM-04, TEAM-05 完成
 
-**Velocity:** 17 plans completed
-**Estimated completion:** Phase 3 进行中
+**Velocity:** 18 plans completed
+**Estimated completion:** Phase 3 完成!
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
 |-------|------|----------|-------|-------|-----------|
@@ -54,6 +54,7 @@ progress:
 | 3 | 01 | 15m | 2 | 1 | 2026-04-19 |
 | 3 | 02 | 4m | 2 | 5 | 2026-04-19 |
 | 3 | 03 | 4m 35s | 3 | 3 | 2026-04-20 |
+| 3 | 04 | 5m 43s | 3 | 7 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -94,7 +95,10 @@ progress:
 - **2026-04-20**: Plan 03-02 使用 crypto.getRandomValues 生成 6 位邀请码
 - **2026-04-20**: Plan 03-03 使用 RLS EXISTS 子查询验证小组成员关系,数据库层强制隔离
 - **2026-04-20**: Plan 03-03 删除旧的 FOR ALL 策略,拆分为 4 个细粒度策略 (SELECT/INSERT/UPDATE/DELETE)
-- **2026-04-20**: Plan 03-03 join profiles 表获取用户邮箱,修复 WARNING #2 (显示邮箱而非 UUID)
+- **2026-04-20**: Plan 03-04 使用 shadcn/ui select 组件 (@base-ui/react) 实现成员筛选器
+- **2026-04-20**: Plan 03-04 成员筛选器仅在小组成员 > 1 时显示,避免单人小组界面混乱
+- **2026-04-20**: Plan 03-04 WorkoutCard 通过 showUser prop 条件显示用户邮箱,修复 WARNING #2
+- **2026-04-20**: Plan 03-04 使用 URL 参数 (?userId=xxx) 管理筛选状态,支持浏览器前进/后退
 
 ### Active TODOs
 
@@ -117,6 +121,8 @@ progress:
 - [x] 完成 Phase 3 Plan 01 (数据库 schema for teams)
 - [x] 完成 Phase 3 Plan 02 (团队管理 Server Actions)
 - [x] 完成 Phase 3 Plan 03 (扩展 workouts RLS 和 actions 支持团队可见性)
+- [x] 完成 Phase 3 Plan 04 (团队管理 UI 和成员筛选器)
+- [x] Phase 3 完成! 所有团队协作功能已实现
 
 ### Known Blockers
 
@@ -130,9 +136,9 @@ None
 
 ## Session Continuity
 
-**Last command:** 完成 Phase 3 Plan 03 (扩展 workouts RLS 和 actions 支持团队可见性)
-**Next action:** 继续 Phase 3 后续计划
-**Context for next session:** Phase 3 Plan 03 完成! 扩展了 workouts RLS 策略支持小组可见性,删除旧的 FOR ALL 策略并拆分为 4 个细粒度策略。扩展 Workout 类型添加 user_email 字段,扩展 getWorkouts 支持 userId 筛选并 join profiles 表获取用户邮箱。所有验证通过,完全向后兼容。
+**Last command:** 完成 Phase 3 Plan 04 (团队管理 UI 和成员筛选器)
+**Next action:** Phase 3 完成! 所有团队协作功能已实现
+**Context for next session:** Phase 3 Plan 04 完成! 创建了团队管理页面(邀请码显示/重置、成员列表、加入小组表单)和成员筛选器组件。扩展训练页面支持按成员筛选,修复 WARNING #2 (WorkoutCard 显示用户邮箱而非 UUID)。所有验证通过,Phase 3 全部完成!
 
 ---
 *State initialized: 2026-04-19*
