@@ -109,12 +109,18 @@ export async function getWorkouts(filters?: { startDate?: string; endDate?: stri
     query = query.eq('user_id', filters.userId)
   }
 
+  console.log('getWorkouts filters:', filters)
+  console.log('getWorkouts current user:', user.id)
+
   const { data, error } = await query
 
   if (error) {
     console.error('getWorkouts error:', error)
     return { error: '获取训练记录失败' }
   }
+
+  console.log('getWorkouts raw data count:', data.length)
+  console.log('getWorkouts raw data:', JSON.stringify(data, null, 2))
 
   // 展平 profiles 数据结构，处理 profiles 可能为 null 的情况
   const workoutsWithEmail = data.map(workout => ({
