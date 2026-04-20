@@ -46,7 +46,13 @@
       "Bash(/tmp/state_update.sh)",
       "Bash(npm --version)",
       "Bash(where.exe npx *)",
-      "Skill(gsd-verify-work)"
+      "Skill(gsd-verify-work)",
+      "Bash(chmod +x /tmp/gsd-sdk)",
+      "Bash(sudo cp *)",
+      "Bash(cp /tmp/gsd-sdk ~/bin/gsd-sdk)",
+      "Bash(mkdir -p ~/bin)",
+      "Bash(export PATH=\"$HOME/bin:$PATH\")",
+      "Bash(grep -v \"auth\\\\\\\\.admin\\\\\\\\.listUsers\" lib/actions/teams.ts)"
     ]
   }
 }
