@@ -78,19 +78,22 @@ export async function createWorkout(data: WorkoutInput) {
 /**
  * 获取训练记录列表 Server Action
  *
- * 支持日期范围筛选,RLS 自动过滤当前用户的数据
+ * 支持日期范围筛选和用户筛选,RLS 自动过滤可见数据 (自己 + 小组成员)
  *
- * @param filters - 可选的日期筛选条件
+ * @param filters - 可选的筛选条件 (日期范围, 用户 ID)
  * @returns { data: Workout[] } 或 { error: string }
  */
-export async function getWorkouts(filters?: { startDate?: string; endDate?: string }) {
+export async function getWorkouts(filters?: { startDate?: string; endDate?: string; userId?: string }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'Unauthorized' }
 
   let query = supabase
     .from('workouts')
-    .select('*')
+    .select(`
+      *,
+      profiles!inner(email)
+    `)
     .order('date', { ascending: false })
 
   // 应用日期筛选
@@ -101,10 +104,23 @@ export async function getWorkouts(filters?: { startDate?: string; endDate?: stri
     query = query.lte('date', filters.endDate)
   }
 
+  // 应用用户筛选
+  if (filters?.userId) {
+    query = query.eq('user_id', filters.userId)
+  }
+
   const { data, error } = await query
 
   if (error) return { error: '获取训练记录失败' }
-  return { data }
+
+  // 展平 profiles 数据结构
+  const workoutsWithEmail = data.map(workout => ({
+    ...workout,
+    user_email: workout.profiles.email,
+    profiles: undefined
+  }))
+
+  return { data: workoutsWithEmail }
 }
 
 /**

@@ -12,6 +12,7 @@ export interface Workout {
   notes: string | null
   created_at: string
   updated_at: string
+  user_email?: string  // 从 profiles 表 join 获取
 }
 
 export interface Exercise {
