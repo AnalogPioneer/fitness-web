@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Phase 2 完成! 准备开始 Phase 3
-last_updated: "2026-04-19T21:30:17.759Z"
+status: Phase 3 进行中 - 团队协作功能开发
+last_updated: "2026-04-19T21:36:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 17
-  completed_plans: 14
-  percent: 82
+  completed_plans: 16
+  percent: 94
 ---
 
 # State: 健身训练追踪系统
@@ -24,19 +24,19 @@ progress:
 
 ## Current Position
 
-**Phase:** 2 - 核心训练功能 (COMPLETED)
-**Plan:** 05 (completed)
-**Status:** Phase 2 完成! 准备开始 Phase 3
-**Progress:** [████████░░] 82%
+**Phase:** 3 - 团队协作 (IN PROGRESS)
+**Plan:** 02 (completed)
+**Status:** Phase 3 进行中 - 团队协作功能开发
+**Progress:** [█████████░] 94%
 
 ## Performance Metrics
 
 **Phases completed:** 2/3
-**Plans completed:** 10 (Phase 1: 5, Phase 2: 5)
-**Requirements delivered:** 25/18 (AUTH-01~04 完成, WORK-01/02/03/04/05/06, HIST-01/02 完成)
+**Plans completed:** 16 (Phase 1: 5, Phase 2: 5, Phase 3: 2)
+**Requirements delivered:** TEAM-01, TEAM-02, TEAM-03 完成
 
-**Velocity:** 10 plans completed
-**Estimated completion:** TBD after Phase 2 planning
+**Velocity:** 16 plans completed
+**Estimated completion:** Phase 3 进行中
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
 |-------|------|----------|-------|-------|-----------|
@@ -51,6 +51,8 @@ progress:
 | 2 | 06 | 4m 9s | 4 | 4 | 2026-04-20 |
 | 2 | 04 | 3m 33s | 3 | 4 | 2026-04-20 |
 | 2 | 05 | 1m 25s | 2 | 2 | 2026-04-20 |
+| 3 | 01 | 15m | 2 | 1 | 2026-04-19 |
+| 3 | 02 | 4m | 2 | 5 | 2026-04-19 |
 
 ## Accumulated Context
 
@@ -83,6 +85,12 @@ progress:
 - **2026-04-20**: Plan 02-04 至少保留一个动作和一组(通过 canRemove 和 fields.length > 1 控制)
 - **2026-04-20**: Plan 02-05 使用 useEffect cleanup 函数防止计时器内存泄漏
 - **2026-04-20**: Plan 02-05 计时器使用 tabular-nums 确保数字等宽显示
+- **2026-04-20**: Plan 03-01 创建 profiles 表存储用户邮箱,避免使用 Supabase admin API
+- **2026-04-20**: Plan 03-01 使用 UNIQUE(team_id, user_id) 约束防止重复加入小组
+- **2026-04-20**: Plan 03-01 实现自动创建触发器,新用户注册时自动创建小组和 profile
+- **2026-04-20**: Plan 03-02 使用 profiles!inner(email) join 查询成员邮箱,不使用 admin API
+- **2026-04-20**: Plan 03-02 实现单小组模式,加入新小组时自动删除旧成员关系
+- **2026-04-20**: Plan 03-02 使用 crypto.getRandomValues 生成 6 位邀请码
 
 ### Active TODOs
 
@@ -102,7 +110,9 @@ progress:
 - [x] 完成 Phase 2 Plan 06 (训练历史列表和详情页面)
 - [x] Phase 2 完成! 用户可以记录训练并查看历史数据
 - [x] Phase 3 讨论完成 - 收集了 10 个关键实现决策
-- [ ] 开始 Phase 3 规划 (`/gsd-plan-phase 3`)
+- [x] 完成 Phase 3 Plan 01 (数据库 schema for teams)
+- [x] 完成 Phase 3 Plan 02 (团队管理 Server Actions)
+- [ ] 继续 Phase 3 Plan 03 (团队 UI 组件)
 
 ### Known Blockers
 
@@ -116,9 +126,9 @@ None
 
 ## Session Continuity
 
-**Last command:** Phase 3 讨论完成 (团队协作功能)
-**Next action:** 开始 Phase 3 规划
-**Context for next session:** Phase 3 (团队协作) 讨论完成! 收集了 10 个关键实现决策: 单小组+未来扩展、可重置邀请码(6位字母数字)、暂无权限+未来扩展、默认可见、成员筛选器、自动创建小组、暂不实现退出、暂不支持小组名称、加入后看到所有历史记录。CONTEXT.md 和 DISCUSSION-LOG.md 已创建并提交。准备开始 Phase 3 规划。
+**Last command:** 完成 Phase 3 Plan 02 (团队管理 Server Actions)
+**Next action:** 继续 Phase 3 Plan 03 (团队 UI 组件)
+**Context for next session:** Phase 3 Plan 02 完成! 创建了 4 个 Server Actions (getMyTeam, resetInviteCode, joinTeam, getTeamMembers),使用 profiles 表 join 查询邮箱避免 admin API,实现单小组模式。添加了 DELETE RLS 策略支持离开小组。所有测试通过,TypeScript 编译无错误。准备开始 Plan 03 (团队 UI 组件)。
 
 ---
 *State initialized: 2026-04-19*
