@@ -1,20 +1,40 @@
 import { getWorkouts } from '@/lib/actions/workouts'
+import { getTeamMembers } from '@/lib/actions/teams'
 import { WorkoutCard } from '@/components/workout-card'
+import { MemberFilter } from '@/components/member-filter'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Plus } from 'lucide-react'
+import { createClient } from '@/lib/supabase/server'
 
 interface WorkoutsPageProps {
-  searchParams: { startDate?: string; endDate?: string }
+  searchParams: {
+    startDate?: string
+    endDate?: string
+    userId?: string
+  }
 }
 
 export default async function WorkoutsPage({
   searchParams,
 }: WorkoutsPageProps) {
+  // 获取当前用户
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    return <div className="container py-8">未登录</div>
+  }
+
+  // 获取训练记录 (支持 userId 筛选)
   const result = await getWorkouts({
     startDate: searchParams.startDate,
     endDate: searchParams.endDate,
+    userId: searchParams.userId,
   })
+
+  // 获取小组成员 (用于筛选器)
+  const membersResult = await getTeamMembers()
 
   if ('error' in result) {
     return (
@@ -25,6 +45,7 @@ export default async function WorkoutsPage({
   }
 
   const workouts = result.data
+  const members = 'error' in membersResult ? [] : membersResult.data
 
   return (
     <div className="container max-w-4xl py-8">
@@ -44,6 +65,13 @@ export default async function WorkoutsPage({
         </Button>
       </div>
 
+      {/* 成员筛选器 */}
+      {members.length > 1 && (
+        <div className="mb-6">
+          <MemberFilter members={members} currentUserId={user.id} />
+        </div>
+      )}
+
       {/* TODO: 日期筛选器 - v1 暂时省略,v2 添加 */}
 
       {workouts.length === 0 ? (
@@ -56,7 +84,7 @@ export default async function WorkoutsPage({
       ) : (
         <div className="space-y-4">
           {workouts.map((workout) => (
-            <WorkoutCard key={workout.id} workout={workout} />
+            <WorkoutCard key={workout.id} workout={workout} showUser={!searchParams.userId} />
           ))}
         </div>
       )}

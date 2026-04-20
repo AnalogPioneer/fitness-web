@@ -7,9 +7,10 @@ import { Calendar, FileText } from 'lucide-react'
 interface WorkoutCardProps {
   workout: Workout
   exerciseCount?: number
+  showUser?: boolean
 }
 
-export function WorkoutCard({ workout, exerciseCount }: WorkoutCardProps) {
+export function WorkoutCard({ workout, exerciseCount, showUser = false }: WorkoutCardProps) {
   return (
     <Link
       href={`/workouts/${workout.id}`}
@@ -17,6 +18,13 @@ export function WorkoutCard({ workout, exerciseCount }: WorkoutCardProps) {
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
+          {/* 修复 WARNING #2: 显示用户邮箱而非 UUID */}
+          {showUser && workout.user_email && (
+            <p className="text-sm text-gray-600 mb-2">
+              用户: {workout.user_email}
+            </p>
+          )}
+
           <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
             <Calendar className="h-4 w-4" />
             <time dateTime={workout.date}>
