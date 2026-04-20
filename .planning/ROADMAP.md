@@ -67,8 +67,8 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md — 创建 teams 和 team_members 表,配置 RLS 策略和自动创建小组触发器
-- [ ] 03-02-PLAN.md — 创建团队管理 Server Actions (查询小组、重置邀请码、加入小组、查询成员)
-- [ ] 03-03-PLAN.md — 扩展 workouts RLS 策略和 Server Actions 支持小组可见性
+- [x] 03-02-PLAN.md — 创建团队管理 Server Actions (查询小组、重置邀请码、加入小组、查询成员)
+- [x] 03-03-PLAN.md — 扩展 workouts RLS 策略和 Server Actions 支持小组可见性
 - [ ] 03-04-PLAN.md — 创建团队管理 UI 和成员筛选器
 
 ## Progress
@@ -77,7 +77,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. 基础设施与认证 | 5/5 | Complete | 2026-04-20 |
 | 2. 核心训练功能 | 6/6 | Complete | 2026-04-20 |
-| 3. 团队协作 | 0/4 | Not started | - |
+| 3. 团队协作 | 3/4 | In Progress | - |
 
 ---
 *Last updated: 2026-04-20 after Phase 3 planning*

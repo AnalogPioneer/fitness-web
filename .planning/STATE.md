@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Phase 3 进行中 - 团队协作功能开发
-last_updated: "2026-04-19T21:36:00.000Z"
+last_updated: "2026-04-20T05:06:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 17
-  completed_plans: 16
-  percent: 94
+  completed_plans: 17
+  percent: 100
 ---
 
 # State: 健身训练追踪系统
@@ -25,17 +25,17 @@ progress:
 ## Current Position
 
 **Phase:** 3 - 团队协作 (IN PROGRESS)
-**Plan:** 02 (completed)
+**Plan:** 03 (completed)
 **Status:** Phase 3 进行中 - 团队协作功能开发
-**Progress:** [█████████░] 94%
+**Progress:** [██████████] 100%
 
 ## Performance Metrics
 
 **Phases completed:** 2/3
-**Plans completed:** 16 (Phase 1: 5, Phase 2: 5, Phase 3: 2)
-**Requirements delivered:** TEAM-01, TEAM-02, TEAM-03 完成
+**Plans completed:** 17 (Phase 1: 5, Phase 2: 5, Phase 3: 3)
+**Requirements delivered:** TEAM-01, TEAM-02, TEAM-03, TEAM-04, TEAM-05 完成
 
-**Velocity:** 16 plans completed
+**Velocity:** 17 plans completed
 **Estimated completion:** Phase 3 进行中
 
 | Phase | Plan | Duration | Tasks | Files | Completed |
@@ -53,6 +53,7 @@ progress:
 | 2 | 05 | 1m 25s | 2 | 2 | 2026-04-20 |
 | 3 | 01 | 15m | 2 | 1 | 2026-04-19 |
 | 3 | 02 | 4m | 2 | 5 | 2026-04-19 |
+| 3 | 03 | 4m 35s | 3 | 3 | 2026-04-20 |
 
 ## Accumulated Context
 
@@ -91,6 +92,9 @@ progress:
 - **2026-04-20**: Plan 03-02 使用 profiles!inner(email) join 查询成员邮箱,不使用 admin API
 - **2026-04-20**: Plan 03-02 实现单小组模式,加入新小组时自动删除旧成员关系
 - **2026-04-20**: Plan 03-02 使用 crypto.getRandomValues 生成 6 位邀请码
+- **2026-04-20**: Plan 03-03 使用 RLS EXISTS 子查询验证小组成员关系,数据库层强制隔离
+- **2026-04-20**: Plan 03-03 删除旧的 FOR ALL 策略,拆分为 4 个细粒度策略 (SELECT/INSERT/UPDATE/DELETE)
+- **2026-04-20**: Plan 03-03 join profiles 表获取用户邮箱,修复 WARNING #2 (显示邮箱而非 UUID)
 
 ### Active TODOs
 
@@ -112,7 +116,7 @@ progress:
 - [x] Phase 3 讨论完成 - 收集了 10 个关键实现决策
 - [x] 完成 Phase 3 Plan 01 (数据库 schema for teams)
 - [x] 完成 Phase 3 Plan 02 (团队管理 Server Actions)
-- [ ] 继续 Phase 3 Plan 03 (团队 UI 组件)
+- [x] 完成 Phase 3 Plan 03 (扩展 workouts RLS 和 actions 支持团队可见性)
 
 ### Known Blockers
 
@@ -126,9 +130,9 @@ None
 
 ## Session Continuity
 
-**Last command:** 完成 Phase 3 Plan 02 (团队管理 Server Actions)
-**Next action:** 继续 Phase 3 Plan 03 (团队 UI 组件)
-**Context for next session:** Phase 3 Plan 02 完成! 创建了 4 个 Server Actions (getMyTeam, resetInviteCode, joinTeam, getTeamMembers),使用 profiles 表 join 查询邮箱避免 admin API,实现单小组模式。添加了 DELETE RLS 策略支持离开小组。所有测试通过,TypeScript 编译无错误。准备开始 Plan 03 (团队 UI 组件)。
+**Last command:** 完成 Phase 3 Plan 03 (扩展 workouts RLS 和 actions 支持团队可见性)
+**Next action:** 继续 Phase 3 后续计划
+**Context for next session:** Phase 3 Plan 03 完成! 扩展了 workouts RLS 策略支持小组可见性,删除旧的 FOR ALL 策略并拆分为 4 个细粒度策略。扩展 Workout 类型添加 user_email 字段,扩展 getWorkouts 支持 userId 筛选并 join profiles 表获取用户邮箱。所有验证通过,完全向后兼容。
 
 ---
 *State initialized: 2026-04-19*
