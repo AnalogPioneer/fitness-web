@@ -15,13 +15,16 @@ export async function getMyTeam() {
   if (!user) return { error: 'Unauthorized' }
 
   // RLS 自动过滤用户所属小组
-  const { data: membership } = await supabase
+  const { data: membership, error: membershipError } = await supabase
     .from('team_members')
     .select('team_id')
     .eq('user_id', user.id)
     .single()
 
-  if (!membership) return { error: '未找到小组' }
+  if (membershipError || !membership) {
+    console.error('getMyTeam membership error:', membershipError)
+    return { error: '未找到小组' }
+  }
 
   const { data, error } = await supabase
     .from('teams')
@@ -155,21 +158,24 @@ export async function getTeamMembers() {
       user_id,
       role,
       joined_at,
-      profiles!inner(email)
+      profiles(email)
     `)
     .eq('team_id', membership.team_id)
     .order('joined_at', { ascending: true })
 
-  if (error) return { error: '获取成员列表失败' }
+  if (error) {
+    console.error('getTeamMembers error:', error)
+    return { error: '获取成员列表失败' }
+  }
 
-  // 展平 profiles 数据结构
+  // 展平 profiles 数据结构，处理 profiles 可能为 null 的情况
   const membersWithEmail = data.map(member => ({
     id: member.id,
     team_id: member.team_id,
     user_id: member.user_id,
     role: member.role,
     joined_at: member.joined_at,
-    email: (member.profiles as any).email
+    email: (member.profiles as any)?.email || 'unknown@example.com'
   }))
 
   return { data: membersWithEmail }
